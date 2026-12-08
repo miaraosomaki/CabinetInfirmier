@@ -5,8 +5,8 @@ hide empty members
 class "/" as root
 
 class Cabinet {
-    nomC : String 
-    adresseC : Adresse
+    nom : String
+    adresse : Adresse
 }
 
 class EntiersPositifs  <<restriction : int>>{
@@ -14,7 +14,7 @@ class EntiersPositifs  <<restriction : int>>{
 }
 
 class CodePostal  << restriction :int>>{
-    pattern "[0-9]{3}"
+    pattern "[0-9]{5}"
 }
 
 class Nom  << restriction :String >>{
@@ -26,9 +26,9 @@ class Infirmiers {
 }
 
 class Infirmier {
-    (Attribut) idI : Indentifiant
-    nomI : Nom
-    prenomI : Nom
+    (Attribut) id : Identifiant
+    nom : Nom
+    prénom : Nom
     photo : Photo
 }
 
@@ -44,12 +44,12 @@ class Patients {
 }
 
 class Patient {
-    nomP : Nom
-    prenomP : Nom
+    nom : Nom
+    prénom : Nom
     sexe : Sexe
     naissance : date
-    adresseP : Adresse
-    numeroP : NumeroSecurite
+    numéro : NumeroSecurite
+    adresse : Adresse
 }
 
 class Sexe << enumeration : String>>{
@@ -64,22 +64,22 @@ class NumeroSecurite << restriction : String >>{
 
 
 class Adresse {
-    etage : EntiersPositifs 
-    numero : EntiersPositifs
+    étage : EntiersPositifs
+    numéro : EntiersPositifs
     rue : String
     codePostal : CodePostal
     ville: Nom
 }
 
 class Visite {
-    (Attribut) date : date 
+    (Attribut) date : date
     (Attribut) intervenant :  Identifiant
 }
 
 class Acte {
-    (Attribut) idA : Identifiant
+    (Attribut) id : Identifiant
     (Attribut) type : TypeActe
-    (Attribut) cle : cleActe
+    (Attribut) cle : CleActe
     (Attribut) coef : float
 }
 
@@ -105,26 +105,29 @@ Cabinet *-- Patients : 1
 Adresse *-- EntiersPositifs : 2
 Adresse *-- CodePostal : 1
 Adresse *-- Nom : 1
-note right of Adresse : etage est optionnel 
+note right of Adresse : étage et numéro sont optionnels
 
 Infirmiers *-- Infirmier : 1..*
 Infirmier *-- Nom : 2
 Infirmier *-- Identifiant : 1
 Infirmier *-- Photo : 1
+note right of Infirmier : id unique (key cleInfirmier)
 
 Patients *-- Patient : 1..*
+Patient *-- NumeroSecurite : 1
 Patient *-- Adresse : 1
 Patient *-- Visite : 0..*
 Patient *-- Nom : 2
 Patient *-- Sexe : 1
-Patient *-- NumeroSecurite : 1
 
 Visite *-- Acte : 1..*
+Visite *-- Identifiant : 0..1
+note right of Visite : intervenant optionnel ;\ns'il existe, c'est l'id d'un infirmier\nexistant (keyref refIntervenant)
 
 Acte *-- TypeActe : 1
 Acte *-- CleActe : 1
 Acte *-- Identifiant : 1
-note left of Identifiant : Même identifiant que Infirmier
+note left of Identifiant : 3 chiffres : id d'un infirmier\nou id d'un acte de actes.xml
 
 
 

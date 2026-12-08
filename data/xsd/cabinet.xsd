@@ -9,7 +9,7 @@
 
         <key name="cleInfirmier">
             <selector xpath="cb:infirmiers/cb:infirmier"/>
-            <field xpath="@idI"/>
+            <field xpath="@id"/>
         </key>
 
         <keyref name="refIntervenant" refer="cb:cleInfirmier">
@@ -22,8 +22,8 @@
     <!--Cabinet-->
     <complexType name="Cabinet">
         <sequence>
-            <element name="nomC" type="string"/>
-            <element name="adresseC" type="cb:Adresse"/>
+            <element name="nom" type="string"/>
+            <element name="adresse" type="cb:Adresse"/>
             <element name="infirmiers" type="cb:Infirmiers"/>
             <element name="patients" type="cb:Patients"/>
         </sequence>
@@ -32,8 +32,8 @@
     <!--Type Adresse-->
     <complexType name="Adresse">
         <sequence>
-            <element name="etage" type="cb:EntiersPositifs" minOccurs="0" />
-            <element name="numero" type="cb:EntiersPositifs"  minOccurs="0"/>
+            <element name="étage" type="cb:EntiersPositifs" minOccurs="0" />
+            <element name="numéro" type="cb:EntiersPositifs"  minOccurs="0"/>
             <element name="rue" type="string"/>
             <element name="codePostal" type="cb:CodePostal"/>
             <element name="ville" type="cb:Nom"/>
@@ -71,11 +71,11 @@
     <!--Type pour un Infirmier-->
     <complexType name="Infirmier">
         <sequence>
-            <element name="nomI" type="cb:Nom"/>
-            <element name="prenomI" type="cb:Nom"/>
+            <element name="nom" type="cb:Nom"/>
+            <element name="prénom" type="cb:Nom"/>
             <element name="photo" type="cb:Photo"/>
         </sequence>
-        <attribute name="idI" type="cb:Identifiant" use="required"/>
+        <attribute name="id" type="cb:Identifiant" use="required"/>
     </complexType>
     
     
@@ -88,7 +88,7 @@
     
     
 
-    <!--Type pour les photo-->
+    <!--Type pour les photos-->
     <simpleType name="Photo">
         <restriction base="string">
             <pattern value=".*\.(jpg|png)"/>
@@ -110,12 +110,12 @@
 
     <complexType name="Patient">
         <sequence>
-            <element name="nomP" type="cb:Nom"/>
-            <element name="prenomP" type="cb:Nom"/>
+            <element name="nom" type="cb:Nom"/>
+            <element name="prénom" type="cb:Nom"/>
             <element name="sexe" type="cb:Sexe"/>
             <element name="naissance" type="date"/>
-            <element name="adresseP" type="cb:Adresse"/>
-            <element name="numeroP" type="cb:NumeroSecurite"/>
+            <element name="numéro" type="cb:NumeroSecurite"/>
+            <element name="adresse" type="cb:Adresse"/>
             <element name="visite" type="cb:Visite" minOccurs="0" maxOccurs="unbounded"/>
         </sequence>
     </complexType>
@@ -162,15 +162,15 @@
         <attribute name="date" type="date" use="required"/>
         <attribute name="intervenant" type="cb:Identifiant" />
     </complexType>
-    
+
     <!--Type pour actes-->
     <complexType name="Acte">
-        <attribute name="idA" type="cb:Identifiant" use="required"/>
+        <attribute name="id" type="cb:Identifiant" use="required"/>
         <attribute name="type" type="cb:TypeActe" use="required"/>
         <attribute name="cle" type="cb:CleActe" use="required"/>
         <attribute name="coef" type="float" use="required"/>
     </complexType>
-    
+
     <!---->
     <simpleType name="TypeActe">
         <restriction base="string">

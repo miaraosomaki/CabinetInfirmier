@@ -10,7 +10,7 @@
             <head>
                 <meta charset="UTF-8"/>
                 <title>Fiche de <xsl:value-of select="prénom"/><xsl:text> </xsl:text><xsl:value-of select="nom"/></title>
-                <link rel="stylesheet" type="text/css" href="../CSS/cabinet.css"/>
+                <link rel="stylesheet" type="text/css" href="../css/cabinet.css"/>
             </head>
             <body>
                 <h1>

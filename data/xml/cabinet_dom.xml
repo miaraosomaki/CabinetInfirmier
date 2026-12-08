@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<cabinet xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/medical ../xsd/cabinet.xsd">
+  <nom>Soins à Grenoble</nom>
+  <adresse>
+    <numéro>60</numéro>
+    <rue>rue de la Chimie</rue>
+    <codePostal>38041</codePostal>
+    <ville>Grenoble</ville>
+  </adresse>
+  <infirmiers>
+    <infirmier id="001">
+      <nom>Fréchie</nom>
+      <prénom>Sarah</prénom>
+      <photo>sarah.png</photo>
+    </infirmier>
+    <infirmier id="002">
+      <nom>Stické</nom>
+      <prénom>Sophie</prénom>
+      <photo>sophie.jpg</photo>
+    </infirmier>
+    <infirmier id="003">
+      <nom>Ochon</nom>
+      <prénom>Paul</prénom>
+      <photo>paul.png</photo>
+    </infirmier>
+    <infirmier id="004">
+      <nom>Némard</nom>
+      <prénom>Jean</prénom>
+      <photo>Jean.png</photo>
+    </infirmier>
+  </infirmiers>
+  <patients>
+    <!--patient 1-->
+    <patient>
+      <nom>Alécole</nom>
+      <prénom>Yvon</prénom>
+      <sexe>M</sexe>
+      <naissance>1998-08-22</naissance>
+      <numéro>198082205545852</numéro>
+      <adresse>
+        <étage>6</étage>
+        <numéro>50</numéro>
+        <rue>avenue Félix Viallet</rue>
+        <codePostal>38031</codePostal>
+        <ville>Grenoble</ville>
+      </adresse>
+      <visite date="2015-12-08" intervenant="001">
+        <acte id="109" type="pi" cle="AMI" coef="1" />
+      </visite>
+    </patient>
+    <!--patient 2-->
+    <patient>
+      <nom>Orouge</nom>
+      <prénom>Elvire</prénom>
+      <sexe>F</sexe>
+      <naissance>1982-03-08</naissance>
+      <numéro>282036902305218</numéro>
+      <adresse>
+        <rue>Rond-Point de la Croix de Vie</rue>
+        <codePostal>38700</codePostal>
+        <ville>La Tronche</ville>
+      </adresse>
+      <visite date="2015-12-08">
+        <acte id="300" type="pl" cle="AMI" coef="4" />
+      </visite>
+    </patient>
+    <!--patient 3-->
+    <patient>
+      <nom>Pien</nom>
+      <prénom>Oscare</prénom>
+      <sexe>F</sexe>
+      <naissance>1975-03-25</naissance>
+      <numéro>275037306569202</numéro>
+      <adresse>
+        <rue>rue Casimir Brenier</rue>
+        <codePostal>38000</codePostal>
+        <ville>Grenoble</ville>
+      </adresse>
+      <visite date="2015-12-08" intervenant="001">
+        <acte id="101" type="pi" cle="AMI" coef="1.5" />
+        <acte id="104" type="pi" cle="AMI" coef="2" />
+      </visite>
+    </patient>
+    <!--patient 4-->
+    <patient>
+      <nom>Kapoëtla</nom>
+      <prénom>Xavier</prénom>
+      <sexe>M</sexe>
+      <naissance>2011-08-02</naissance>
+      <numéro>111083306303521</numéro>
+      <adresse>
+        <numéro>25</numéro>
+        <rue>rue des Martyrs</rue>
+        <codePostal>38042</codePostal>
+        <ville>Grenoble</ville>
+      </adresse>
+      <visite date="2015-12-08" intervenant="002">
+        <acte id="111" type="pi" cle="AMI" coef="3" />
+      </visite>
+    </patient>
+    <patient>
+      <nom>Niskotch</nom>
+      <prénom>Nicole</prénom>
+      <sexe>F</sexe>
+      <naissance>1980-01-01</naissance>
+      <numéro>280010101001024</numéro>
+      <adresse>
+        <numéro>10</numéro>
+        <rue>rue de la Paix</rue>
+        <codePostal>38000</codePostal>
+        <ville>Grenoble</ville>
+      </adresse>
+      <visite date="2015-12-08" intervenant="001">
+        <acte id="101" type="pi" cle="AMI" coef="1.5" />
+      </visite>
+    </patient>
+  </patients>
+</cabinet>

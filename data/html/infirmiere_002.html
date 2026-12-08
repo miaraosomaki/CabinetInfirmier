@@ -1,0 +1,21 @@
+<html lang="fr"><head><meta charset="UTF-8" /><title>Cabinet Soins à Grenoble</title><link rel="stylesheet" type="text/css" href="../css/cabinet.css" /><script type="text/javascript">
+                    function openFacture(prenom, nom, actes) {
+                    var width = 500;
+                    var height = 300;
+                    if (window.innerWidth) {
+                    var left = (window.innerWidth - width) / 2;
+                    var top = (window.innerHeight - height) / 2;
+                    } else {
+                    var left = (document.body.clientWidth - width) / 2;
+                    var top = (document.body.clientHeight - height) / 2;
+                    }
+                    var factureWindow = window.open('', 'facture', 'menubar=yes, scrollbars=yes, top=' + top + ', left=' + left + ', width=' + width + ', height=' + height + '');
+                    factureText = "Facture pour : " + prenom + " " + nom;
+                    factureWindow.document.write(factureText);
+                    factureWindow.document.close();
+                    }
+                </script></head><body><h1>Bonjour Sophie,</h1><p>
+                    Aujourd'hui, vous avez
+                    1
+                    patient(s)
+                </p><div class="patient"><h2>Xavier Kapoëtla</h2><p class="adresse">25 rue des Martyrs, 38042 Grenoble</p><p>Soins à effectuer :</p><ul><li>Injection d'un ou plusieurs allergènes, poursuivant un traitement d'hyposensibilisation spécifique, selon le protocole écrit, y compris la surveillance, la tenue du dossier de soins, la transmission des informations au médecin prescripteur.</li></ul><button onclick="openFacture('Xavier', 'Kapoëtla', '111')">Facture</button></div></body></html>

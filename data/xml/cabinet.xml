@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <cabinet xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/medical ../XSD/cabinet.xsd">
+         xsi:schemaLocation="http://www.univ-grenoble-alpes.fr/l3miage/medical ../xsd/cabinet.xsd">
 
-        <nomC>Soins à Grenoble</nomC>
+        <nom>Soins à Grenoble</nom>
 
-        <adresseC>
-                <numero>60</numero>
+        <adresse>
+                <numéro>60</numéro>
                 <rue>rue de la Chimie</rue>
                 <codePostal>38041</codePostal>
                 <ville>Grenoble</ville>
-        </adresseC>
+        </adresse>
 
         <infirmiers>
 
-                <infirmier idI="001">
-                        <nomI>Fréchie</nomI>
-                        <prenomI>Sarah</prenomI>
+                <infirmier id="001">
+                        <nom>Fréchie</nom>
+                        <prénom>Sarah</prénom>
                         <photo>sarah.png</photo>
                 </infirmier>
 
-                <infirmier idI="002">
-                        <nomI>Stické</nomI>
-                        <prenomI>Sophie</prenomI>
+                <infirmier id="002">
+                        <nom>Stické</nom>
+                        <prénom>Sophie</prénom>
                         <photo>sophie.jpg</photo>
                 </infirmier>
 
-                <infirmier idI="003">
-                        <nomI>Ochon</nomI>
-                        <prenomI>Paul</prenomI>
+                <infirmier id="003">
+                        <nom>Ochon</nom>
+                        <prénom>Paul</prénom>
                         <photo>paul.png</photo>
                 </infirmier>
 
@@ -38,74 +38,74 @@
 
                 <!--patient 1-->
                 <patient>
-                        <nomP>Alécole</nomP>
-                        <prenomP>Yvon</prenomP>
+                        <nom>Alécole</nom>
+                        <prénom>Yvon</prénom>
                         <sexe>M</sexe>
                         <naissance>1998-08-22</naissance>
-                        <adresseP>
-                                <etage>6</etage>
-                                <numero>50</numero>
+                        <numéro>198082205545852</numéro>
+                        <adresse>
+                                <étage>6</étage>
+                                <numéro>50</numéro>
                                 <rue>avenue Félix Viallet</rue>
                                 <codePostal>38031</codePostal>
                                 <ville>Grenoble</ville>
-                        </adresseP>
-                        <numeroP>198082205545852</numeroP>
+                        </adresse>
                         <visite date="2015-12-08" intervenant="001">
-                                <acte idA="109" type="pi" cle="AMI" coef="1"/>
+                                <acte id="109" type="pi" cle="AMI" coef="1"/>
                         </visite>
                 </patient>
 
                 <!--patient 2-->
                 <patient>
-                        <nomP>Orouge</nomP>
-                        <prenomP>Elvire</prenomP>
+                        <nom>Orouge</nom>
+                        <prénom>Elvire</prénom>
                         <sexe>F</sexe>
                         <naissance>1982-03-08</naissance>
-                        <adresseP>
+                        <numéro>282036902305218</numéro>
+                        <adresse>
                                 <rue>Rond-Point de la Croix de Vie</rue>
                                 <codePostal>38700</codePostal>
                                 <ville>La Tronche</ville>
-                        </adresseP>
-                        <numeroP>282036902305218</numeroP>
+                        </adresse>
                         <visite date="2015-12-08">
-                                <acte idA="300" type="pl" cle="AMI" coef="4"/>
+                                <acte id="300" type="pl" cle="AMI" coef="4"/>
                         </visite>
                 </patient>
 
                 <!--patient 3-->
                 <patient>
-                        <nomP>Pien</nomP>
-                        <prenomP>Oscare</prenomP>
+                        <nom>Pien</nom>
+                        <prénom>Oscare</prénom>
                         <sexe>F</sexe>
                         <naissance>1975-03-25</naissance>
-                        <adresseP>
+                        <numéro>275037306569202</numéro>
+                        <adresse>
                                 <rue>rue Casimir Brenier</rue>
                                 <codePostal>38000</codePostal>
                                 <ville>Grenoble</ville>
-                        </adresseP>
-                        <numeroP>275037306569202</numeroP>
+                        </adresse>
                         <visite date="2015-12-08" intervenant="001">
-                                <acte idA="101" type="pi" cle="AMI" coef="1.5"/>
-                                <acte idA="104" type="pi" cle="AMI" coef="2"/>
+                                <acte id="101" type="pi" cle="AMI" coef="1.5"/>
+                                <acte id="104" type="pi" cle="AMI" coef="2"/>
                         </visite>
                 </patient>
 
 
                 <!--patient 4-->
                 <patient>
-                        <nomP>Kapoëtla</nomP>
-                        <prenomP>Xavier</prenomP>
+                        <nom>Kapoëtla</nom>
+                        <prénom>Xavier</prénom>
                         <sexe>M</sexe>
                         <naissance>2011-08-02</naissance>
-                        <adresseP>
-                                <numero>25</numero>
+                        <numéro>111083306303521</numéro>
+                        <adresse>
+                                <numéro>25</numéro>
                                 <rue>rue des Martyrs</rue>
                                 <codePostal>38042</codePostal>
                                 <ville>Grenoble</ville>
-                        </adresseP>
-                        <numeroP>111083306303521</numeroP>
+                        </adresse>
                         <visite date="2015-12-08" intervenant="002">
-                                <acte idA="111" type="pi" cle="AMI" coef="3"/>
+                                <acte id="111" type="pi" cle="AMI" coef="3"/>
                         </visite>
                 </patient>
         </patients>
