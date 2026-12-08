@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adresse xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical">
+  <numéro>60</numéro>
+  <rue>rue de la Chimie</rue>
+  <codePostal>38041</codePostal>
+  <ville>Grenoble</ville>
+</adresse>

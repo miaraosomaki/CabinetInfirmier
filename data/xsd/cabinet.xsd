@@ -18,6 +18,12 @@
         </keyref>
 
     </element>
+
+    <!-- 7.4.1 et 7.4.2 : éléments globaux, pour pouvoir avoir une adresse,
+     un infirmier ou la liste des infirmiers comme racine d'un document -->
+    <element name="adresse" type="cb:Adresse"/>
+    <element name="infirmier" type="cb:Infirmier"/>
+    <element name="infirmiers" type="cb:Infirmiers"/>
     
     <!--Cabinet-->
     <complexType name="Cabinet">

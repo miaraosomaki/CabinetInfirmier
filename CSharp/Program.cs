@@ -129,6 +129,57 @@ class Program {
         Console.WriteLine("--- cabinet_modif.xml ---");
         await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical" , "./data/xsd/cabinet.xsd" , "./data/xml/cabinet_modif.xml");
 
+               // ---------- 7.4.1 a) sérialisation d'une adresse ----------
+        XMLManager<Cabinet.Adresse> AdresseSerializer;
+        AdresseSerializer = new XMLManager<Cabinet.Adresse>();
+
+        Cabinet.Adresse monAdresse = AdresseSerializer.Load("./data/xml/adresse.xml");
+        Console.WriteLine("--- adresse.xml ---");
+        Console.WriteLine(monAdresse);
+
+        AdresseSerializer.Save("./data/xml/adresse_modif.xml", monAdresse);
+        await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical", "./data/xsd/cabinet.xsd", "./data/xml/adresse_modif.xml");
+
+
+        // ---------- 7.4.1 b) sérialisation d'un infirmier ----------
+        XMLManager<Cabinet.Infirmier> InfirmierSerializer;
+        InfirmierSerializer = new XMLManager<Cabinet.Infirmier>();
+
+        Cabinet.Infirmier monInfirmier = InfirmierSerializer.Load("./data/xml/infirmier.xml");
+        Console.WriteLine("--- infirmier.xml ---");
+        Console.WriteLine(monInfirmier);
+
+        InfirmierSerializer.Save("./data/xml/infirmier_modif.xml", monInfirmier);
+        await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical", "./data/xsd/cabinet.xsd", "./data/xml/infirmier_modif.xml");
+
+
+        // ---------- 7.4.1 d) détecter a posteriori une valeur aberrante ----------
+        // AdresseRO n'a que des init (pas de setter qui contrôle) : elle accepte un code postal faux.
+        // On la sérialise, puis on valide : le schéma doit trouver l'erreur.
+        Cabinet.AdresseRO adresseFausse = new Cabinet.AdresseRO {
+            _Numero = "12",
+            _Rue = "rue de la Paix",
+            _CodePostal = "38ex79",
+            _Ville = "Grenoble"
+        };
+        XMLManager<Cabinet.AdresseRO> AdresseROSerializer;
+        AdresseROSerializer = new XMLManager<Cabinet.AdresseRO>();
+        AdresseROSerializer.Save("./data/xml/adresse_aberrante.xml", adresseFausse);
+        Console.WriteLine("--- adresse_aberrante.xml (on attend une ERROR) ---");
+        await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical", "./data/xsd/cabinet.xsd", "./data/xml/adresse_aberrante.xml");
+
+
+        // ---------- 7.4.2 sérialisation de la liste des infirmiers ----------
+        XMLManager<Cabinet.Infirmiers> InfirmiersSerializer;
+        InfirmiersSerializer = new XMLManager<Cabinet.Infirmiers>();
+
+        Cabinet.Infirmiers mesInfirmiers = InfirmiersSerializer.Load("./data/xml/infirmiers.xml");
+        Console.WriteLine("--- infirmiers.xml ---");
+        Console.WriteLine(mesInfirmiers);
+
+        InfirmiersSerializer.Save("./data/xml/infirmiers_modif.xml", mesInfirmiers);
+        await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical", "./data/xsd/cabinet.xsd", "./data/xml/infirmiers_modif.xml");
+        
         Console.WriteLine("--- Serveur HTTP ---");
         CabinetServer server = new CabinetServer("./data/xml/cabinet.xml");
         await server.Start();

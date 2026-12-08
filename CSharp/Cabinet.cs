@@ -74,6 +74,16 @@ public class Cabinet {
             _codePostal = String.Empty;
             _Ville = String.Empty;
         }
+        public override string ToString() {
+            String s = "";
+            // étage et numéro sont facultatifs
+            if (_Etage != null)
+                s += "Etage " + _Etage + ", ";
+            if (_Numero != null)
+                s += _Numero + " ";
+            s += _Rue + ", " + _CodePostal + " " + _Ville;
+            return s;
+        }
     }
 
     [XmlRoot("infirmiers", Namespace = "http://www.univ-grenoble-alpes.fr/l3miage/medical")]
@@ -82,6 +92,15 @@ public class Cabinet {
 
         public Infirmiers() {
             listeInfirmier = new List<Infirmier>();
+        }
+        public override string ToString() {
+            String s = "";
+            int i = 0;
+            foreach (var inf in listeInfirmier) {
+                s += "Infirmier #" + i + " : " + inf._IdI + " " + inf._PrenomI + " " + inf._NomI + "\n";
+                i++;
+            }
+            return s;
         }
     }
 
@@ -99,6 +118,7 @@ public class Cabinet {
                 }
                 _idI = value;
             }
+            
         }
 
         [XmlElement("nom")] public String _NomI { get; set; }
@@ -123,6 +143,9 @@ public class Cabinet {
             _NomI = String.Empty;
             _PrenomI = String.Empty;
             _photo = String.Empty;
+        }
+        public override string ToString() {
+            return "Infirmier " + _IdI + " : " + _PrenomI + " " + _NomI + " (" + _Photo + ")";
         }
     }
 
