@@ -17,7 +17,7 @@
         </xs:sequence>
     </xs:complexType>
 
-    <!--Type pour les Numérro de securité sociale -->
+    <!--Type pour les Numéro de securité sociale -->
     <xs:simpleType name="NumeroSecurite">
         <xs:restriction base="xs:string">
             <xs:pattern value="[12][0-9]{2}(0[1-9]|1[0-2])[0-9]{2}[0-9]{3}[0-9]{3}[0-9]{2}"/>
@@ -42,7 +42,7 @@
         </xs:restriction>
     </xs:simpleType>
 
-    <!--Type les codes pstals -->
+    <!--Type pour les codes postals -->
     <xs:simpleType name="CodePostal">
         <xs:restriction base="xs:int">
             <xs:pattern value="[0-9]{5}"/>
@@ -56,7 +56,7 @@
         </xs:restriction>
     </xs:simpleType>
 
-    <!--Type les visites -->
+    <!--Type pour les visites -->
     <xs:complexType name="Visite">
         <xs:sequence>
             <xs:element name="intervenant" type="Intervenant" minOccurs="0"/>

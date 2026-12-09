@@ -1,15 +1,14 @@
 using System.Xml;
-
+ 
 namespace CabinetInfirmier.XML;
-
-public class CabinetDOM
-{
+ 
+public class CabinetDOM {
+ 
     private XmlDocument doc;
     private XmlNode root;
     private XmlNamespaceManager nsmgr;
-
-    public CabinetDOM(String filename)
-    {
+ 
+    public CabinetDOM(String filename) {
         doc = new XmlDocument();
         doc.Load(filename);
         // get the root
@@ -18,55 +17,47 @@ public class CabinetDOM
         nsmgr = new XmlNamespaceManager(doc.NameTable);
         nsmgr.AddNamespace(root.Prefix, root.NamespaceURI);
     }
-
-    public String GetNSPrefix()
-    {
+ 
+    public String GetNSPrefix() {
         return root.Prefix;
     }
-
-    public String GetNSURI()
-    {
+ 
+    public String GetNSURI() {
         return root.NamespaceURI;
     }
-
-    // XPath : il faut toujours donner un préfixe associé à l'URI, même si le document n'est pas préfixé
-    public XmlNodeList GetXPath(String expression, String nsPrefix, String nsURI)
-    {
+ 
+    public XmlNodeList GetXPath(String expression, String nsPrefix, String nsURI) {
         nsmgr.AddNamespace(nsPrefix, nsURI);
         return root.SelectNodes(expression, nsmgr);
     }
-
-    // les Vérifications 
-
+ 
+    // ---------- Vérifications ----------
+ 
     // nombre de balises qui s'appellent nomBalise (ex : "infirmier", "patient")
-    public int Count(String nomBalise)
-    {
-        XmlElement rootElt = (XmlElement)root;
-        XmlNodeList liste = rootElt.GetElementsByTagName(nomBalise);
-        return liste.Count;
+    public uint Count(String nomBalise) {
+        XmlElement rootElt = (XmlElement) root;
+        XmlNodeList baliseNL = rootElt.GetElementsByTagName(nomBalise);
+        return (uint)baliseNL.Count;
     }
-
+ 
     // vrai si chaque nomParent a une adresse avec rue, code postal et ville
     // ex : HasAdresse("cabinet") ou HasAdresse("patient")
-    public bool HasAdresse(String nomParent)
-    {
-        String expression = "//cb:" + nomParent + "/cb:adresse[cb:rue and cb:codePostal and cb:ville]";
-        XmlNodeList adresses = GetXPath(expression, "cb", GetNSURI());
-        // on compte les parents avec XPath aussi (GetElementsByTagName ne compte pas la racine)
-        XmlNodeList parents = GetXPath("//cb:" + nomParent, "cb", GetNSURI());
-        return adresses.Count == parents.Count;
+    public bool HasAdresse(String nomParent) {
+        XmlNodeList adressesNL = GetXPath("//cb:" + nomParent + "/cb:adresse[cb:rue and cb:codePostal and cb:ville]", "cb", GetNSURI());
+        XmlNodeList parentsNL = GetXPath("//cb:" + nomParent, "cb", GetNSURI());
+        return adressesNL.Count == parentsNL.Count;
     }
-
-    // vérifie le numéro de sécu d'un patient avec son sexe, sa date de naissance et sa clé
-    public bool IsNumeroValide(XmlNode patient)
-    {
-        // le numéro du patient est un fils direct de patient (l'adresse a aussi un numéro), on utilise XPath
-        nsmgr.AddNamespace("cb", GetNSURI());
-        String numero = patient.SelectSingleNode("cb:numéro", nsmgr).InnerText;
-        String sexe = patient.SelectSingleNode("cb:sexe", nsmgr).InnerText;
-        String naissance = patient.SelectSingleNode("cb:naissance", nsmgr).InnerText; // aaaa-mm-jj
-
-        // 15 caractères : 13 chiffres puis la clé de 2 chiffres (le XSD a déjà vérifié que ce sont des chiffres)
+ 
+    // vérifie le numéro de sécu d'un patient avec son sexe et sa date de naissance, puis la clé
+    public bool IsNumeroValide(XmlNode patient) {
+        XmlElement patientElt = (XmlElement)patient;
+        // nos données sont du texte dans les balises : on le lit avec InnerText
+        // le numéro du patient est avant l'adresse dans le document, donc Item(0) est le bon
+        String numero = patientElt.GetElementsByTagName("numéro").Item(0).InnerText;
+        String sexe = patientElt.GetElementsByTagName("sexe").Item(0).InnerText;
+        String naissance = patientElt.GetElementsByTagName("naissance").Item(0).InnerText; // aaaa-mm-jj
+ 
+        // 15 chiffres : 13 chiffres puis la clé de 2 chiffres
         if (numero.Length != 15)
             return false;
         // 1er chiffre : 1 pour un homme, 2 pour une femme
@@ -84,120 +75,133 @@ public class CabinetDOM
         long cle = Convert.ToInt64(numero.Substring(13, 2));
         return cle == 97 - debut % 97;
     }
-
+ 
     // pareil, mais on donne le nom du patient
-    public bool IsNumeroValide(String nomPatient)
-    {
-        XmlNodeList patients = GetXPath("//cb:patient[cb:nom='" + nomPatient + "']", "cb", GetNSURI());
-        if (patients.Count == 0)
+    public bool IsNumeroValide(String nomPatient) {
+        XmlNodeList patientsNL = GetXPath("//cb:patient[cb:nom='" + nomPatient + "']", "cb", GetNSURI());
+        if (patientsNL.Count == 0)
             return false;
-        return IsNumeroValide(patients.Item(0));
+        return IsNumeroValide(patientsNL.Item(0));
     }
-
+ 
     // vrai si tous les numéros de sécu sont valides (on affiche ceux qui ne le sont pas)
-    public bool AreTousNumerosValides()
-    {
+    public bool AreTousNumerosValides() {
         bool tousValides = true;
-        XmlElement rootElt = (XmlElement)root;
-        XmlNodeList patients = rootElt.GetElementsByTagName("patient");
-        foreach (XmlNode patient in patients)
-        {
-            if (!IsNumeroValide(patient))
-            {
-                Console.WriteLine("  -> numéro invalide pour " + patient.SelectSingleNode("cb:nom", nsmgr).InnerText);
+        XmlElement rootElt = (XmlElement) root;
+        XmlNodeList patientsNL = rootElt.GetElementsByTagName("patient");
+        foreach (XmlNode patient in patientsNL) {
+            XmlElement patientElt = (XmlElement)patient;
+            if (!IsNumeroValide(patient)) {
+                String nom = patientElt.GetElementsByTagName("nom").Item(0).InnerText;
+                Console.WriteLine("  -> numéro invalide pour " + nom);
                 tousValides = false;
             }
         }
-
         return tousValides;
     }
-
-    // Modifications 
-
-    // crée un élément qui contient du texte ex : <nom>Jean</nom>
-    private XmlElement MakeElement(String nom, String texte)
-    {
+ 
+    // ---------- Modifications ----------
+ 
+    // contrairement à la bagagerie, nos données sont du texte dans les balises :
+    // on crée un élément qui contient du texte, ex : <nom>Némard</nom>
+    private XmlElement MakeElement(String nom, String texte) {
         XmlElement elt = doc.CreateElement(root.Prefix, nom, root.NamespaceURI);
         elt.AppendChild(doc.CreateTextNode(texte));
         return elt;
     }
-
+ 
+    private XmlElement MakeInfirmier(String nom, String prenom, String id) {
+        XmlElement infirmierElt = doc.CreateElement(root.Prefix, "infirmier", root.NamespaceURI);
+        infirmierElt.SetAttribute("id", id);
+        infirmierElt.AppendChild(MakeElement("nom", nom));
+        infirmierElt.AppendChild(MakeElement("prénom", prenom));
+        infirmierElt.AppendChild(MakeElement("photo", prenom + ".png"));
+        return infirmierElt;
+    }
+ 
     // l'id est le plus grand id connu + 1, la photo s'appelle prenom.png
-    public void AddInfirmier(String nom, String prenom)
-    {
-        XmlElement rootElt = (XmlElement)root;
+    public void AddInfirmier(String nom, String prenom) {
+        XmlElement rootElt = (XmlElement) root;
         int idMax = 0;
-        XmlNodeList infirmiers = rootElt.GetElementsByTagName("infirmier");
-        foreach (XmlNode infirmier in infirmiers)
-        {
-            int idExistant = Convert.ToInt32(((XmlElement)infirmier).GetAttribute("id"));
+        XmlNodeList infirmiersNL = rootElt.GetElementsByTagName("infirmier");
+        foreach (XmlNode infirmier in infirmiersNL) {
+            XmlElement infirmierElt = (XmlElement)infirmier;
+            int idExistant = Convert.ToInt32(infirmierElt.GetAttribute("id"));
             if (idExistant > idMax)
                 idMax = idExistant;
         }
-
-        // nouvel id sur 3 chiffres 
+        // nouvel id sur 3 chiffres
         int nouvelId = idMax + 1;
         String id = nouvelId.ToString();
         if (nouvelId < 10)
             id = "00" + nouvelId;
         else if (nouvelId < 100)
             id = "0" + nouvelId;
-
-        XmlElement nouvelInfirmier = doc.CreateElement(root.Prefix, "infirmier", root.NamespaceURI);
-        nouvelInfirmier.SetAttribute("id", id);
-        nouvelInfirmier.AppendChild(MakeElement("nom", nom));
-        nouvelInfirmier.AppendChild(MakeElement("prénom", prenom));
-        nouvelInfirmier.AppendChild(MakeElement("photo", prenom + ".png"));
-        rootElt.GetElementsByTagName("infirmiers").Item(0).AppendChild(nouvelInfirmier);
+ 
+        var nouvelInfirmier = MakeInfirmier(nom, prenom, id);
+        var infirmiersLocation = rootElt.GetElementsByTagName("infirmiers").Item(0);
+        infirmiersLocation?.AppendChild(nouvelInfirmier);
     }
-
-    // un patient qu'on vient de créer n'a pas de visite ; etage et numero peuvent être null
-    public void AddPatient(String nom, String prenom, String sexe, String naissance, String numeroSecu,
-        String etage, String numero, String rue, String codePostal, String ville)
-    {
-        XmlElement rootElt = (XmlElement)root;
-        XmlElement adresse = doc.CreateElement(root.Prefix, "adresse", root.NamespaceURI);
+ 
+    // étage et numéro peuvent être null (ils sont facultatifs)
+    private XmlElement MakeAdresse(String etage, String numero, String rue, String codePostal, String ville) {
+        XmlElement adresseElt = doc.CreateElement(root.Prefix, "adresse", root.NamespaceURI);
         if (etage != null)
-            adresse.AppendChild(MakeElement("étage", etage));
+            adresseElt.AppendChild(MakeElement("étage", etage));
         if (numero != null)
-            adresse.AppendChild(MakeElement("numéro", numero));
-        adresse.AppendChild(MakeElement("rue", rue));
-        adresse.AppendChild(MakeElement("codePostal", codePostal));
-        adresse.AppendChild(MakeElement("ville", ville));
-
-        XmlElement patient = doc.CreateElement(root.Prefix, "patient", root.NamespaceURI);
-        patient.AppendChild(MakeElement("nom", nom));
-        patient.AppendChild(MakeElement("prénom", prenom));
-        patient.AppendChild(MakeElement("sexe", sexe));
-        patient.AppendChild(MakeElement("naissance", naissance));
-        patient.AppendChild(MakeElement("numéro", numeroSecu));
-        patient.AppendChild(adresse);
-        rootElt.GetElementsByTagName("patients").Item(0).AppendChild(patient);
+            adresseElt.AppendChild(MakeElement("numéro", numero));
+        adresseElt.AppendChild(MakeElement("rue", rue));
+        adresseElt.AppendChild(MakeElement("codePostal", codePostal));
+        adresseElt.AppendChild(MakeElement("ville", ville));
+        return adresseElt;
     }
-
-    // ajoute une visite (avec un acte) à un patient, la visite est affectée à un infirmier
+ 
+    // un patient qu'on vient de créer n'a pas de visite
+    private XmlElement MakePatient(String nom, String prenom, String sexe, String naissance, String numeroSecu,
+                                   XmlElement adresse) {
+        XmlElement patientElt = doc.CreateElement(root.Prefix, "patient", root.NamespaceURI);
+        patientElt.AppendChild(MakeElement("nom", nom));
+        patientElt.AppendChild(MakeElement("prénom", prenom));
+        patientElt.AppendChild(MakeElement("sexe", sexe));
+        patientElt.AppendChild(MakeElement("naissance", naissance));
+        patientElt.AppendChild(MakeElement("numéro", numeroSecu));
+        patientElt.AppendChild(adresse);
+        return patientElt;
+    }
+ 
+    public void AddPatient(String nom, String prenom, String sexe, String naissance, String numeroSecu,
+                           String etage, String numero, String rue, String codePostal, String ville) {
+        var adresse = MakeAdresse(etage, numero, rue, codePostal, ville);
+        var patient = MakePatient(nom, prenom, sexe, naissance, numeroSecu, adresse);
+        XmlElement rootElt = (XmlElement) root;
+        var patientsLocation = rootElt.GetElementsByTagName("patients").Item(0);
+        patientsLocation?.AppendChild(patient);
+    }
+ 
+    // une visite avec un acte, affectée à un infirmier
+    private XmlElement MakeVisite(String date, String intervenant, String id, String type, String cle, String coef) {
+        XmlElement acteElt = doc.CreateElement(root.Prefix, "acte", root.NamespaceURI);
+        acteElt.SetAttribute("id", id);
+        acteElt.SetAttribute("type", type);
+        acteElt.SetAttribute("cle", cle);
+        acteElt.SetAttribute("coef", coef);
+ 
+        XmlElement visiteElt = doc.CreateElement(root.Prefix, "visite", root.NamespaceURI);
+        visiteElt.SetAttribute("date", date);
+        visiteElt.SetAttribute("intervenant", intervenant);
+        visiteElt.AppendChild(acteElt);
+        return visiteElt;
+    }
+ 
     public void AddVisite(String nomPatient, String date, String intervenant,
-        String id, String type, String cle, String coef)
-    {
-        XmlNodeList patients = GetXPath("//cb:patient[cb:nom='" + nomPatient + "']", "cb", GetNSURI());
-        XmlNode patient = patients.Item(0);
-
-        XmlElement acte = doc.CreateElement(root.Prefix, "acte", root.NamespaceURI);
-        acte.SetAttribute("id", id);
-        acte.SetAttribute("type", type);
-        acte.SetAttribute("cle", cle);
-        acte.SetAttribute("coef", coef);
-
-        XmlElement visite = doc.CreateElement(root.Prefix, "visite", root.NamespaceURI);
-        visite.SetAttribute("date", date);
-        visite.SetAttribute("intervenant", intervenant);
-        visite.AppendChild(acte);
-        patient.AppendChild(visite);
+                          String id, String type, String cle, String coef) {
+        var visite = MakeVisite(date, intervenant, id, type, cle, coef);
+        var patientLocation = GetXPath("//cb:patient[cb:nom='" + nomPatient + "']", "cb", GetNSURI()).Item(0);
+        patientLocation?.AppendChild(visite);
     }
-
+ 
     // enregistre le document modifié dans un nouveau fichier (pour ne pas écraser cabinet.xml)
-    public void Save(String filename)
-    {
+    public void Save(String filename) {
         doc.Save(filename);
     }
 }

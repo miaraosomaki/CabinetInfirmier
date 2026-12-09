@@ -1,6 +1,13 @@
 using System.Xml.Serialization;
+using CabinetInfirmier.XML;
 
 namespace CabinetInfirmier;
+
+// L'étage et le numéro de rue sont facultatifs dans le schéma (minOccurs="0").
+//  On a utilisé xsl:if pour tester s'ils existent avant de les afficher : c'est une
+//instruction vue en cours et on voit tout de suite la condition. On aurait pu faire
+//un template par élément avec xsl:apply-templates, mais comme il n'y a que deux
+//cas, on a  préféré rester sur xsl:if qui est plus court à lire 
 
 [Serializable]
 [XmlRoot("cabinet", Namespace = "http://www.univ-grenoble-alpes.fr/l3miage/medical")]
@@ -296,6 +303,11 @@ public class Cabinet {
         [XmlElement("nom")] public String _NomI { get; init; }
         [XmlElement("prénom")] public String _PrenomI { get; init; }
         [XmlElement("photo")] public String _Photo { get; init; }
+    }
+
+    // Le code est dans CabinetXMLReader , on l'appelle ici 
+    public void AnalyseGlobale(string filepath) {
+        CabinetXMLReader.AnalyseGlobale(filepath);
     }
 
     public override string ToString() {
