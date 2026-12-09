@@ -1,128 +1,113 @@
+/* ==== feuille de style du cabinet (pages infirmière, fiche patient, accueil serveur) ==== */
+
+/* la page */
 body {
     margin: 0;
-    padding: 0 0 40px;
-    min-height: 100vh;
-    background-color: #F5F7F4;
-    color: #29332F;
-    font-family: inherit;
+    padding-bottom: 40px;
+    background-color: #F2F7F7;
+    color: #2B3535;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
+/* le titre en bandeau en haut */
 h1 {
     margin: 0 0 30px;
-    padding: 0 20px;
-    min-height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #365C50;
+    padding: 20px;
+    background-color: #1F6F6B;
     color: #FFFFFF;
-    font-size: 2.2rem;
     text-align: center;
 }
 
+/* tout le reste est centré, avec une largeur max */
 body > *:not(h1) {
-    width: min(92%, 760px);
+    width: 90%;
+    max-width: 760px;
     margin-left: auto;
     margin-right: auto;
-    box-sizing: border-box;
+}
+
+/* "Aujourd'hui, vous avez 2 patient(s)" */
+body > p {
+    text-align: center;
+    font-size: 1.2rem;
 }
 
 h2 {
-    color: #365C50;
-    margin-top: 30px;
-    margin-bottom: 10px;
+    color: #1F6F6B;
 }
 
-body > p {
-    text-align: center;
-    font-size: 1.3rem;
-}
-
+/* ---- page de l'infirmière : une carte par patient ---- */
 .patient {
     background-color: #FFFFFF;
-    border: 3px solid #CCD9D1;
-    border-radius: 30px;
-    padding: 20px 30px 30px;
-    margin-top: 25px;
-    margin-bottom: 25px;
-    transition: all 0.3s ease;
-}
-
-.patient:hover {
-    background-color: #E5EEE8;
-    box-shadow: 0 0 20px rgb(54 92 80 / 0.15);
-    transform: scale(1.02);
-}
-
-.patient h2 {
-    color: #365C50;
-    margin-top: 10px;
-}
-
-.adresse {
-    color: #58665F;
-    margin: 5px 0 15px;
+    border: 2px solid #C6E0DE;
+    border-radius: 16px;
+    padding: 10px 25px 20px;
+    margin-bottom: 20px;
 }
 
 .patient p {
-    color: #365C50;
+    color: #1F6F6B;
     font-weight: bold;
-    margin-bottom: 5px;
-}
-
-.patient ul {
-    margin-top: 5px;
 }
 
 .patient p.adresse {
-    color: #58665F;
+    color: #5A7270;
     font-weight: normal;
 }
 
-.patient li {
-    margin: 4px 0;
+/* bouton Facture */
+button {
+    background-color: #1F6F6B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
+button:hover {
+    background-color: #175753;
+}
+
+/* ---- fiche patient et accueil du serveur : la liste dans un cadre blanc ---- */
 body > ul {
     list-style: none;
-    padding: 30px 45px;
     background-color: #FFFFFF;
-    border: 3px solid #CCD9D1;
-    border-radius: 40px;
+    border: 2px solid #C6E0DE;
+    border-radius: 16px;
+    padding: 20px 30px;
 }
 
 body > ul li {
-    margin: 14px 0;
+    margin: 10px 0;
 }
 
+/* ---- fiche patient : tableau des visites ---- */
 table {
-    background-color: #FFFFFF;
     border-collapse: collapse;
-    border: 3px solid #CCD9D1;
+    background-color: #FFFFFF;
 }
 
 th, td {
+    border: 1px solid #C6E0DE;
     padding: 10px 15px;
-    border: 1px solid #CCD9D1;
     text-align: left;
     vertical-align: top;
 }
 
 th {
-    background-color: #E5EEE8;
-    color: #365C50;
-}
-/* Bloc : sexe, date de naissance, etc. */
-body > ul {
-    border-color: #365C50;
+    background-color: #E3F0EF;
+    color: #1F6F6B;
 }
 
-body > ul li {
-    font-weight: 600;
+/* ---- liens (page d'accueil du serveur) ---- */
+a {
+    color: #1F6F6B;
+    font-weight: bold;
+    text-decoration: none;
 }
 
-table,
-th,
-td {
-    border-color: #365C50;
+a:hover {
+    text-decoration: underline;
 }

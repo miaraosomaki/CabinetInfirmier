@@ -177,7 +177,8 @@
         <attribute name="coef" type="float" use="required"/>
     </complexType>
 
-    <!---->
+    <!-- Type d'acte: pi= prélèvements/injections, pc= pansements courants,
+         pl= pansements lourds, sd= soins à domicile -->
     <simpleType name="TypeActe">
         <restriction base="string">
             <enumeration value="pi"/><!---->
@@ -187,7 +188,7 @@
         </restriction>
     </simpleType>
 
-    <!---->
+    <!--le tarif des actes -->
     <simpleType name="CleActe">
         <restriction base="string">
             <enumeration value="AMI"/><!---->

@@ -10,35 +10,29 @@ class Program {
         Console.WriteLine("actes.xml");
         await XMLUtils.ValidateXmlFileAsync( "http://www.univ-grenoble-alpes.fr/l3miage/actes" , "./data/xsd/actes.xsd" , "./data/xml/actes.xml");
        
-        // On valide aussi les fiches patients (elles n'ont pas de namespace donc on met "") 
-       
-        Console.WriteLine("Alécole.xml");
-        await XMLUtils.ValidateXmlFileAsync("", "./data/xsd/patient.xsd", "./data/xml/Alécole.xml");
-
-        Console.WriteLine("Orouge.xml");
-        await XMLUtils.ValidateXmlFileAsync("", "./data/xsd/patient.xsd", "./data/xml/Orouge.xml");
-
-        Console.WriteLine("Pien.xml");
-        await XMLUtils.ValidateXmlFileAsync("" , "./data/xsd/patient.xsd" , "./data/xml/Pien.xml");
         
-        Console.WriteLine("Kapoëtla.xml");
-        await XMLUtils.ValidateXmlFileAsync("" , "./data/xsd/patient.xsd" , "./data/xml/Kapoëtla.xml");
          
          // la transformation en xslt ( HTML)
 
-         Console.WriteLine("Transformation cabinet.xml -> cabinet.html ");
+         Console.WriteLine("Transformation cabinet.xml -> pages des infirmières");
 
          // Page pour l'infirmière 001, 002 et 003
 
-         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_001.html", "001");
-         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_002.html", "002");
-         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_003.html", "003");
+         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_001.html", "destinedId", "001");
+         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_002.html", "destinedId", "002");
+         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_003.html", "destinedId", "003");
          
          //transformation des patients en c# 
          // Fiche patient : d'abord on extrait le patient en XML, puis on le transforme en HTML
-         Console.WriteLine("Transformation patients ");
-         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/patient_xml.xsl", "./data/xml/Alécole.xml", "destinedName", "Alécole");
-         XMLUtils.XslTransform("./data/xml/Alécole.xml", "./data/xslt/patient_html.xsl", "./data/html/Alécole.html", "destinedName", "Alécole");
+         //transformation des patients en c# : on fabrique la fiche XML, la page HTML, puis on valide la fiche
+         Console.WriteLine("--- Transformation patients ---");
+         string[] patients = { "Alécole", "Orouge", "Pien", "Kapoëtla" };
+         foreach (String nom in patients) {
+             XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/patient_xml.xsl", "./data/xml/" + nom + ".xml", "destinedName", nom);
+             XMLUtils.XslTransform("./data/xml/" + nom + ".xml", "./data/xslt/patient_html.xsl", "./data/html/" + nom + ".html", "destinedName", nom);
+             Console.WriteLine("--- " + nom + ".xml ---");
+             await XMLUtils.ValidateXmlFileAsync("", "./data/xsd/patient.xsd", "./data/xml/" + nom + ".xml");
+         }
         
          //  XmlReader 
          Console.WriteLine("XmlReader : AnalyseGlobale");

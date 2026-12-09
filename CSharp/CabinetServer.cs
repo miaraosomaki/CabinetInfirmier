@@ -33,7 +33,7 @@ public class CabinetServer {
     }
 
     /*
-     * Cette méthode insancie un listener HTTP. 
+     * Cette méthode instancie un listener HTTP. 
      */
     public async Task Start() {
         // instancie un listener
@@ -99,7 +99,7 @@ public class CabinetServer {
                     string id = p.Substring("/infirmiere/".Length); // ex : "002"
                     string htmlPath = "./data/html/infirmiere_" + id + ".html";
                     // transformation XSLT avec le paramètre destinedId
-                    XMLUtils.XslTransform(XmlPath, "./data/xslt/cabinet.xsl", htmlPath, id);
+                    XMLUtils.XslTransform(XmlPath, "./data/xslt/cabinet.xsl", htmlPath, "destinedId", id);
                     contentType = "text/html; charset=utf-8";
                     body = File.ReadAllText(htmlPath);
                     break;
@@ -125,6 +125,35 @@ public class CabinetServer {
                     break;
                 }
 
+                
+                // Amélioration 1:  page d'accueil : avant, localhost:8080 tout court donnait une 404
+                // on liste les infirmières du cabinet avec un lien vers leur page
+                case "/": {
+                    contentType = "text/html; charset=utf-8";
+                    body = "<html lang='fr'><head><meta charset='UTF-8'/>"
+                           + "<title>" + _cabinet._NomC + "</title>"
+                           + "<link rel='stylesheet' type='text/css' href='/css/cabinet.css'/>"
+                           + "</head><body>"
+                           + "<h1>" + _cabinet._NomC + "</h1>"
+                           + "<p>Choisissez une infirmière :</p><ul>";
+                    foreach (Cabinet.Infirmier inf in _cabinet._Infirmiers.listeInfirmier) {
+                        body += "<li><a href='/infirmiere/" + inf._IdI + "'>"
+                                + inf._PrenomI + " " + inf._NomI + "</a></li>";
+                    }
+                    body += "</ul><p>Autres adresses : <a href='/nom'>/nom</a>, "
+                            + "<a href='/patients/nombre'>/patients/nombre</a></p>"
+                            + "</body></html>";
+                    break;
+                }
+                
+                // Amélioration 2 : la feuille de style. La page de l'infirmière demande
+                // ../css/cabinet.css, sans ce case le serveur répondait 404 et la page s'affichait sans style
+                case string c when c.StartsWith("/css/"): {
+                    contentType = "text/css; charset=utf-8";
+                    body = File.ReadAllText("./data" + c);
+                    break;
+                }
+                
                 // par défaut, génère une erreur car reception d'une mauvaise requete
                 default:
                     res.StatusCode = 404;

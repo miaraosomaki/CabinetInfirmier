@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0"
-                xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
     <xsl:output method="html" encoding="UTF-8" indent="yes"/>
-
-    <!-- Ici le document source (NOMPATIENT.xml) n'a PAS de namespace : pas de préfixe -->
+    <!--  Ici le document source (NOMPATIENT.xml) n'a PAS de namespace : pas de préfixe  -->
     <xsl:template match="/patient">
         <html lang="fr">
             <head>
                 <meta charset="UTF-8"/>
-                <title>Fiche de <xsl:value-of select="prénom"/><xsl:text> </xsl:text><xsl:value-of select="nom"/></title>
+                <title>
+                    Fiche de
+                    <xsl:value-of select="prénom"/>
+                    <xsl:text> </xsl:text>
+                    <xsl:value-of select="nom"/>
+                </title>
                 <link rel="stylesheet" type="text/css" href="../css/cabinet.css"/>
             </head>
             <body>
@@ -18,15 +20,25 @@
                     <xsl:text> </xsl:text>
                     <xsl:value-of select="nom"/>
                 </h1>
-
                 <h2>Informations personnelles</h2>
                 <ul>
-                    <li>Sexe : <xsl:value-of select="sexe"/></li>
-                    <li>Date de naissance : <xsl:value-of select="naissance"/></li>
-                    <li>N° de sécurité sociale : <xsl:value-of select="numéroSS"/></li>
-                    <li>Adresse : <xsl:apply-templates select="adresse"/></li>
+                    <li>
+                        Sexe :
+                        <xsl:value-of select="sexe"/>
+                    </li>
+                    <li>
+                        Date de naissance :
+                        <xsl:value-of select="naissance"/>
+                    </li>
+                    <li>
+                        N° de sécurité sociale :
+                        <xsl:value-of select="numéroSS"/>
+                    </li>
+                    <li>
+                        Adresse :
+                        <xsl:apply-templates select="adresse"/>
+                    </li>
                 </ul>
-
                 <h2>Mes visites</h2>
                 <table border="1">
                     <thead>
@@ -43,8 +55,7 @@
             </body>
         </html>
     </xsl:template>
-
-    <!-- Adresse -->
+    <!--  Adresse  -->
     <xsl:template match="adresse">
         <xsl:if test="étage">
             <xsl:text>Étage </xsl:text>
@@ -61,11 +72,12 @@
         <xsl:text> </xsl:text>
         <xsl:value-of select="ville"/>
     </xsl:template>
-
-    <!-- Une visite qui represente une ligne du tableau -->
+    <!--  Une visite qui represente une ligne du tableau  -->
     <xsl:template match="visite">
         <tr>
-            <td><xsl:value-of select="@date"/></td>
+            <td>
+                <xsl:value-of select="@date"/>
+            </td>
             <td>
                 <xsl:choose>
                     <xsl:when test="intervenant">
@@ -83,10 +95,10 @@
             </td>
         </tr>
     </xsl:template>
-
-    <!-- Un acte qui represente un élément de liste -->
+    <!--  Un acte qui represente un élément de liste  -->
     <xsl:template match="acte">
-        <li><xsl:value-of select="."/></li>
+        <li>
+            <xsl:value-of select="."/>
+        </li>
     </xsl:template>
-
 </xsl:stylesheet>
