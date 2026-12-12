@@ -7,54 +7,47 @@ namespace CabinetInfirmier;
 
 // Le serveur charge le cabinet depuis un fichier XML (désérialisation),
 // puis expose ses informations en HTTP. Il peut aussi renvoyer la page HTML
-// d'une infirmière, et recevoir un cabinet sérialisé en XML (POST /cabinet).
+// d'une infirmière et recevoir un cabinet sérialisé en XML (POST /cabinet)
 
 public class CabinetServer {
 
     private const string Prefix = "http://localhost:8080/";
     private const string XmlPath = "./data/xml/cabinet.xml";
 
-    private Cabinet _cabinet; // le modèle servi, mis à jour par le client
+    private Cabinet _cabinet; 
 
-    /* Constructeur par défaut */
+    // Notre Constructeur par defaut 
     public CabinetServer() : this(XmlPath) { }
 
-    /*
-     * Construit à partir d'un chemin+filename.
-     * Un Cabinet est instancié par désérialisation du fichier xml.
-     */
+    
+      // Construit à partir d'un chemin+filename
+      // Un Cabinet est instancié par désérialisation du fichier xml
+     
     public CabinetServer(string XmlPath) {
-        // Désérialisation du fichier XML au démarrage, via XMLManager
-        Console.WriteLine("Reading XML file ...");
+        // Désérialisation du fichier XML au démarrage via le  XMLManager
+        Console.WriteLine("lecture de fichier XML");
         XMLManager<Cabinet> serializer = new XMLManager<Cabinet>();
         _cabinet = serializer.Load(XmlPath);
         Console.WriteLine("Cabinet chargé : " + _cabinet._NomC +
                           " (" + _cabinet._Patients.listePatient.Count + " patients)");
     }
 
-    /*
-     * Cette méthode instancie un listener HTTP. 
-     */
+    // Démarre le serveur HTTP sur l'adresse prévue et attend les requêtes en boucle.
+    // Chaque requête reçue est envoyée à HandleRequest dans une tâche séparée pour ne pas bloquer l'écoute. 
     public async Task Start() {
-        // instancie un listener
         HttpListener listener = new HttpListener();
-        // affecte une adresse
         listener.Prefixes.Add(Prefix);
-        // démarre le serveur
         listener.Start();
         Console.WriteLine("Serveur démarré sur " + Prefix);
-        // démarre la boucle d'écoute
         while (true) {
-            // Le contexte récupère les requetes envoyées par le client et recues par le listener
             HttpListenerContext context = await listener.GetContextAsync();
-            // prend en charge la requete via HandleRequest(context)
-            _ = Task.Run(() => HandleRequest(context)); // traitement non bloquant
+            _ = Task.Run(() => HandleRequest(context)); 
         }
     }
 
-    /*
-     * Cette méthode gère les requetes et leur répond
-     */
+    // Traite chaque requete reçue par le serveur selon l'adresse demandee (path)
+    // et renvoie la reponse (texte XML HTML ou CSS) en gerant les erreurs 404 et 500 
+     
     private async Task HandleRequest(HttpListenerContext context) {
         HttpListenerRequest req = context.Request;
         HttpListenerResponse res = context.Response;
@@ -68,23 +61,18 @@ public class CabinetServer {
 
             switch (path) {
 
-                // --- infos simples ---
-                // renvoie le nom du cabinet
                 case "/nom":
                     body = _cabinet._NomC;
                     break;
 
-                // renvoie le nombre d'infirmières
                 case "/infirmiers/nombre":
                     body = _cabinet._Infirmiers.listeInfirmier.Count.ToString();
                     break;
 
-                // renvoie le nombre de patients
                 case "/patients/nombre":
                     body = _cabinet._Patients.listePatient.Count.ToString();
                     break;
 
-                // --- le fichier XML complet, re-sérialisé depuis l'objet ---
                 case "/cabinet/xml": {
                     contentType = "application/xml";
                     var xml = new XmlSerializer(typeof(Cabinet));
@@ -93,19 +81,15 @@ public class CabinetServer {
                     body = writer.ToString();
                     break;
                 }
-
-                // --- page HTML d'une infirmière : /infirmiere/001, /infirmiere/002 ... ---
                 case string p when p.StartsWith("/infirmiere/"): {
-                    string id = p.Substring("/infirmiere/".Length); // ex : "002"
+                    string id = p.Substring("/infirmiere/".Length);
                     string htmlPath = "./data/html/infirmiere_" + id + ".html";
-                    // transformation XSLT avec le paramètre destinedId
                     XMLUtils.XslTransform(XmlPath, "./data/xslt/cabinet.xsl", htmlPath, "destinedId", id);
                     contentType = "text/html; charset=utf-8";
                     body = File.ReadAllText(htmlPath);
                     break;
                 }
 
-                // --- réception d'un cabinet sérialisé ---
                 case "/cabinet" when req.HttpMethod == "POST": {
                     using var reader = new StreamReader(req.InputStream, req.ContentEncoding);
                     string raw = await reader.ReadToEndAsync();
@@ -115,7 +99,6 @@ public class CabinetServer {
                     var xml = new XmlSerializer(typeof(Cabinet));
                     recu = (Cabinet)xml.Deserialize(stringReader)!;
 
-                    // sauvegarde dans le fichier (sérialisation) puis mise à jour du modèle
                     XMLManager<Cabinet> manager = new XMLManager<Cabinet>();
                     manager.Save(XmlPath, recu);
                     _cabinet = recu;
@@ -126,7 +109,7 @@ public class CabinetServer {
                 }
 
                 
-                // Amélioration 1:  page d'accueil : avant, localhost:8080 tout court donnait une 404
+                // Amélioration 1:  page d'accueil , avant localhost:8080 tout court donnait une 404
                 // on liste les infirmières du cabinet avec un lien vers leur page
                 case "/": {
                     contentType = "text/html; charset=utf-8";
@@ -147,14 +130,14 @@ public class CabinetServer {
                 }
                 
                 // Amélioration 2 : la feuille de style. La page de l'infirmière demande
-                // ../css/cabinet.css, sans ce case le serveur répondait 404 et la page s'affichait sans style
+                // css/cabinet.css, sans ce case le serveur répondait 404 et la page s'affichait sans style
                 case string c when c.StartsWith("/css/"): {
                     contentType = "text/css; charset=utf-8";
                     body = File.ReadAllText("./data" + c);
                     break;
                 }
                 
-                // par défaut, génère une erreur car reception d'une mauvaise requete
+                // par défaut génère une erreur car reception d'une mauvaise requete
                 default:
                     res.StatusCode = 404;
                     body = "Ressource inconnue : " + path;

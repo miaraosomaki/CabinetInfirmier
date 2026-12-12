@@ -22,15 +22,14 @@ class Program {
          XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_002.html", "destinedId", "002");
          XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_003.html", "destinedId", "003");
          
-         //transformation des patients en c# 
-         // Fiche patient : d'abord on extrait le patient en XML, puis on le transforme en HTML
+         
          //transformation des patients en c# : on fabrique la fiche XML, la page HTML, puis on valide la fiche
-         Console.WriteLine("--- Transformation patients ---");
+         Console.WriteLine("Transformation patients ");
          string[] patients = { "Alécole", "Orouge", "Pien", "Kapoëtla" };
          foreach (String nom in patients) {
              XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/patient_xml.xsl", "./data/xml/" + nom + ".xml", "destinedName", nom);
              XMLUtils.XslTransform("./data/xml/" + nom + ".xml", "./data/xslt/patient_html.xsl", "./data/html/" + nom + ".html", "destinedName", nom);
-             Console.WriteLine("--- " + nom + ".xml ---");
+             Console.WriteLine(nom + ".xml");
              await XMLUtils.ValidateXmlFileAsync("", "./data/xsd/patient.xsd", "./data/xml/" + nom + ".xml");
          }
         
@@ -105,7 +104,7 @@ class Program {
         
         monCabinet._Patients.listePatient.Add(nouveauPatient); // on ajoute le pateint dans la liste de la mémoire 
 
-        // on ajoute une visite au patient qui existe déja
+        // on ajoute une visite au patient qui existe déja (une visite à Alécole) 
 
         Cabinet.Visite nouvelleVisite = new Cabinet.Visite {
             _Date = "2023-12-08",
@@ -136,7 +135,7 @@ class Program {
         Console.WriteLine("cabinet_modif.xml");
         await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical" , "./data/xsd/cabinet.xsd" , "./data/xml/cabinet_modif.xml");
         
-        // SERIALISATIONS "SIMPLES" 
+        
         //sérialisation d'une adresse  toute seule 
 
         XMLManager<Cabinet.Adresse> AdresseSerializer;
@@ -164,7 +163,7 @@ class Program {
 
 
         // détecter a posteriori une valeur aberrante 
-        // AdresseRO n'a que des init (pas de setter qui contrôle) : elle accepte un code postal faux.
+        // AdresseRO n'a que des init (pas de setter qui controle) : elle accepte un code postal faux 
         // On la sérialise, puis on valide : le schéma doit trouver l'erreur
 
         Cabinet.AdresseRO adresseFausse = new Cabinet.AdresseRO {

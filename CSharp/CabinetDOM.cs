@@ -11,9 +11,10 @@ public class CabinetDOM {
     public CabinetDOM(String filename) {
         doc = new XmlDocument();
         doc.Load(filename);
-        // get the root
         root = doc.DocumentElement;
-        // nsmgr
+        // cabinet.xml a un espace de noms par defaut (pas de prefixe), donc root.Prefix vaut ""
+        // En XPath on ne peut pas utiliser un prefixe vide c'est pour ça que GetXPath ajoute le prefixe "cb" à chaque appel
+
         nsmgr = new XmlNamespaceManager(doc.NameTable);
         nsmgr.AddNamespace(root.Prefix, root.NamespaceURI);
     }
@@ -31,16 +32,14 @@ public class CabinetDOM {
         return root.SelectNodes(expression, nsmgr);
     }
  
-    // ---------- Vérifications ----------
- 
-    // nombre de balises qui s'appellent nomBalise (ex : "infirmier", "patient")
+    
     public uint Count(String nomBalise) {
         XmlElement rootElt = (XmlElement) root;
         XmlNodeList baliseNL = rootElt.GetElementsByTagName(nomBalise);
         return (uint)baliseNL.Count;
     }
  
-    // vrai si chaque nomParent a une adresse avec rue, code postal et ville
+    // vrai si chaque nomParent a une adresse avec rue code postal et ville
     // ex : HasAdresse("cabinet") ou HasAdresse("patient")
     public bool HasAdresse(String nomParent) {
         XmlNodeList adressesNL = GetXPath("//cb:" + nomParent + "/cb:adresse[cb:rue and cb:codePostal and cb:ville]", "cb", GetNSURI());
@@ -48,7 +47,7 @@ public class CabinetDOM {
         return adressesNL.Count == parentsNL.Count;
     }
  
-    // vérifie le numéro de sécu d'un patient avec son sexe et sa date de naissance, puis la clé
+    // vérifie le numéro de sécu d'un patient avec son sexe et sa date de naissance puis la cle
     public bool IsNumeroValide(XmlNode patient) {
         XmlElement patientElt = (XmlElement)patient;
         // nos données sont du texte dans les balises : on le lit avec InnerText
@@ -100,10 +99,9 @@ public class CabinetDOM {
         return tousValides;
     }
  
-    // ---------- Modifications ----------
  
     // contrairement à la bagagerie, nos données sont du texte dans les balises :
-    // on crée un élément qui contient du texte, ex : <nom>Némard</nom>
+    // on crée un élément qui contient du texte ex : <nom>Némard</nom>
     private XmlElement MakeElement(String nom, String texte) {
         XmlElement elt = doc.CreateElement(root.Prefix, nom, root.NamespaceURI);
         elt.AppendChild(doc.CreateTextNode(texte));
@@ -143,7 +141,7 @@ public class CabinetDOM {
         infirmiersLocation?.AppendChild(nouvelInfirmier);
     }
  
-    // étage et numéro peuvent être null (ils sont facultatifs)
+    // etage et numero peuvent être null (ils sont facultatifs)
     private XmlElement MakeAdresse(String etage, String numero, String rue, String codePostal, String ville) {
         XmlElement adresseElt = doc.CreateElement(root.Prefix, "adresse", root.NamespaceURI);
         if (etage != null)
@@ -156,7 +154,7 @@ public class CabinetDOM {
         return adresseElt;
     }
  
-    // un patient qu'on vient de créer n'a pas de visite
+    // un patient qu'on vient de creer n'a pas de visite
     private XmlElement MakePatient(String nom, String prenom, String sexe, String naissance, String numeroSecu,
                                    XmlElement adresse) {
         XmlElement patientElt = doc.CreateElement(root.Prefix, "patient", root.NamespaceURI);

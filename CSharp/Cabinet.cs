@@ -2,12 +2,11 @@ using System.Xml.Serialization;
 using CabinetInfirmier.XML;
 
 namespace CabinetInfirmier;
-
-// L'étage et le numéro de rue sont facultatifs dans le schéma (minOccurs="0").
-//  On a utilisé xsl:if pour tester s'ils existent avant de les afficher : c'est une
-//instruction vue en cours et on voit tout de suite la condition. On aurait pu faire
-//un template par élément avec xsl:apply-templates, mais comme il n'y a que deux
-//cas, on a  préféré rester sur xsl:if qui est plus court à lire 
+// Classes du modèle du cabinet, utilisées pour la sérialisation 
+// Les attributs [XmlElement] et [XmlAttribute] font le lien avec les balises de cabinet.xsd
+// Les setters vérifient les valeurs mais moins bien que le schéma XSD
+//  Les constructeurs mettent des valeurs vides directement dans les champs privés
+//  sans passer par les setters
 
 [Serializable]
 [XmlRoot("cabinet", Namespace = "http://www.univ-grenoble-alpes.fr/l3miage/medical")]
@@ -25,12 +24,13 @@ public class Cabinet {
         _Patients = new Patients();
     }
 
-    // XmlRoot pour pouvoir sérialiser une adresse toute seule 
+    // XmlRoot pour pouvoir sérialiser une adresse toute seule(comme racine d'un fichier)
+     // C'est pareil pour Infirmiers, Infirmier, AdresseRO et InfirmierRO 
 
     [XmlRoot("adresse", Namespace = "http://www.univ-grenoble-alpes.fr/l3miage/medical")]
     public class Adresse {
 
-        //  on vérifie que c'est un nombre positif ou nul
+        //  on vérifie que c'est un nombre positif ou nul ( l'étage est facultatif)
         private String _etage;
         [XmlElement("étage")]
         public String _Etage {
@@ -58,7 +58,10 @@ public class Cabinet {
 
         [XmlElement("rue")] public String _Rue { get; set; }
 
-        // code postal : 5 chiffres, en String pour garder le 0 devant 
+        // le code postal 5 caractères et un entier positif en String pour garder le 0 devant
+        // Limite : TryParse accepte " 1234" ou "+1234" (5 caractères mais pas 5 chiffres)
+        // alors que le schéma ([0-9]{5}) les refuse
+        //  Si value est null, ça lève une NullReferenceException et pas l'ArgumentException prévue
 
         private String _codePostal;
         [XmlElement("codePostal")]
@@ -74,6 +77,9 @@ public class Cabinet {
 
         [XmlElement("ville")] public String _Ville { get; set; }
 
+
+        // valeurs vides au départ (null pour l'étage et le numéro car ils sont facultatifs)
+
         public Adresse() {
             _etage = null;
             _numero = null;
@@ -83,7 +89,6 @@ public class Cabinet {
         }
         public override string ToString() {
             String s = "";
-            // étage et numéro sont facultatifs
             if (_Etage != null)
                 s += "Etage " + _Etage + ", ";
             if (_Numero != null)
@@ -98,6 +103,9 @@ public class Cabinet {
         [XmlElement("infirmier")] public List<Infirmier> listeInfirmier { get; set; }
 
         public Infirmiers() {
+            // l'id doit faire 3 caractères et etre un entier (String pour garder le "001")
+            // Meme limite que le code postal "-12" ou " 12" passent alors que le schéma
+            // ([0-9]{3}) les refuse
             listeInfirmier = new List<Infirmier>();
         }
         public override string ToString() {
@@ -113,8 +121,6 @@ public class Cabinet {
 
     [XmlRoot("infirmier", Namespace = "http://www.univ-grenoble-alpes.fr/l3miage/medical")]
     public class Infirmier {
-
-        // l'id doit faire 3 chiffres (String pour garder le "001")
         private String _idI;
         [XmlAttribute("id")]
         public String _IdI {
@@ -131,7 +137,7 @@ public class Cabinet {
         [XmlElement("nom")] public String _NomI { get; set; }
         [XmlElement("prénom")] public String _PrenomI { get; set; }
 
-        // la photo est une image png ou jpg
+        // la photo doit finir par .png ou .jpg et On ne vérifie pas qu'il y a un nom avant l'extension : ".png" tout seul passe
 
         private String _photo;
         [XmlElement("photo")]
@@ -181,9 +187,13 @@ public class Cabinet {
             }
         }
 
+        // date en texte (aaaa-mm-jj) : elle n'est pas vérifiée ici ,c'est le schéma qui contrôle le type date
+
         [XmlElement("naissance")] public String _Naissance { get; set; }
         
         // numéro de sécu : 15 chiffres et ça commence par 1 ou 2
+        // On ne vérifie pas le mois ni la cle ici, le schéma contrôle la forme (mois entre 01 et 12)
+        // et la cle est vérifiée dans CabinetDOM.IsNumeroValide
 
         private String _numeroP;
         [XmlElement("numéro")]
@@ -213,8 +223,6 @@ public class Cabinet {
     public class Visite {
         [XmlAttribute("date")] public String _Date { get; set; }
 
-        // l'intervenant est facultatif (pas encore affecté), sinon c'est un id de 3 chiffres
-
         private String _intervenant;
         [XmlAttribute("intervenant")]
         public String _Intervenant {
@@ -237,6 +245,7 @@ public class Cabinet {
     }
 
     public class Acte {
+        // l'id doit faire 3 caractères et etre un entier (meme limite que l'id de l'infirmier)
 
         private String _idA;
         [XmlAttribute("id")]
@@ -249,10 +258,10 @@ public class Cabinet {
                 _idA = value;
             }
         }
-
+    // pi,pc,pl ou sd : ce n'est pas vérifié ici seulement par le schéma (TypeActe)
         [XmlAttribute("type")] public String _Type { get; set; }
 
-        // lettre-clé : AMI, AIS ou DI
+        // lettre-cle : AMI AIS ou DI
         private String _cle;
         [XmlAttribute("cle")]
         public String _Cle {

@@ -1,4 +1,4 @@
-/* ==== feuille de style du cabinet (pages infirmière, fiche patient, accueil serveur) ==== */
+/* feuille de style du cabinet (pages infirmière, fiche patient, accueil serveur) */
 
 /* la page */
 body {
@@ -18,7 +18,7 @@ h1 {
     text-align: center;
 }
 
-/* tout le reste est centré, avec une largeur max */
+/* tout le reste est centré avec une largeur max */
 body > *:not(h1) {
     width: 90%;
     max-width: 760px;
@@ -26,7 +26,7 @@ body > *:not(h1) {
     margin-right: auto;
 }
 
-/* "Aujourd'hui, vous avez 2 patient(s)" */
+/* "Aujourd'hui vous avez 2 patient(s)" */
 body > p {
     text-align: center;
     font-size: 1.2rem;
@@ -36,7 +36,7 @@ h2 {
     color: #1F6F6B;
 }
 
-/* ---- page de l'infirmière : une carte par patient ---- */
+/*  page de l'infirmière : une carte par patient */
 .patient {
     background-color: #FFFFFF;
     border: 2px solid #C6E0DE;
@@ -70,7 +70,7 @@ button:hover {
     background-color: #175753;
 }
 
-/* ---- fiche patient et accueil du serveur : la liste dans un cadre blanc ---- */
+/* fiche patient et accueil du serveur : la liste dans un cadre blanc */
 body > ul {
     list-style: none;
     background-color: #FFFFFF;
@@ -83,7 +83,7 @@ body > ul li {
     margin: 10px 0;
 }
 
-/* ---- fiche patient : tableau des visites ---- */
+/* fiche patient : tableau des visites */
 table {
     border-collapse: collapse;
     background-color: #FFFFFF;
@@ -101,7 +101,7 @@ th {
     color: #1F6F6B;
 }
 
-/* ---- liens (page d'accueil du serveur) ---- */
+/* liens (page d'accueil du serveur) */
 a {
     color: #1F6F6B;
     font-weight: bold;

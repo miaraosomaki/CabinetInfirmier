@@ -12,7 +12,7 @@
     <!-- identifiant de l'infirmière  -->
     <xsl:param name="destinedId">001</xsl:param>
 
-    <!-- Accès au fichier actes.xml (même dossier que cabinet.xml) -->
+    <!-- Accès au fichier actes.xml (meme dossier que cabinet.xml) -->
     <xsl:variable name="actes" select="document('actes.xml', /)/act:ngap"/>
 
 
@@ -27,7 +27,6 @@
                 <meta charset="UTF-8"/>
                 <title>Cabinet <xsl:value-of select="cb:cabinet/cb:nom"/></title>
                 <link rel="stylesheet" type="text/css" href="../css/cabinet.css"/>
-                <!-- le script founi par le sujet  -->
                 <script type="text/javascript">
                     function openFacture(prenom, nom, actes) {
                     var width = 500;
@@ -91,7 +90,6 @@
         </div>
     </xsl:template>
 
-    <!--  L'adresse d'un patient  -->
     <xsl:template match="cb:adresse">
         <p class="adresse">
             <xsl:if test="cb:étage">
@@ -111,7 +109,7 @@
         </p>
     </xsl:template>
 
-    <!--  Un acte : libellé pris dans actes.xml  -->
+    <!--  Un acte : libelle pris dans actes.xml  -->
     <xsl:template match="cb:acte">
         <xsl:variable name="id" select="@id"/>
         <li>

@@ -12,13 +12,12 @@
      besoin de condition. J'ai ajouté normalize-space sur l'acte pour enlever les retours
      à la ligne de actes.xml afin que le XML produit reste propre. -->
 
-    <!-- Paramètre global : nom du patient (Alécole par défaut)   -->
+    <!--  nom du patient (Alécole par défaut)   -->
     <xsl:param name="destinedName">Alécole</xsl:param>
 
-    <!-- Accès aux actes NGAP dans actes.xml (même dossier que cabinet.xml) -->
+    <!-- Acces aux actes NGAP dans actes.xml (mm dossier que cabinet.xml) -->
     <xsl:variable name="actes" select="document('actes.xml', /)/act:ngap"/>
 
-    <!-- Template principal : point d'entrée sur la racine -->
     <xsl:template match="/">
         <xsl:apply-templates select="cb:cabinet/cb:patients/cb:patient[cb:nom=$destinedName]"/>
     </xsl:template>

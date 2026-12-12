@@ -4,10 +4,10 @@
         xmlns:cb="http://www.univ-grenoble-alpes.fr/l3miage/actes"
         elementFormDefault="qualified">
 
-    <!-- Élément racine -->
+    
     <element name="ngap" type="cb:Ngap"/>
 
-    <!-- Type racine NGAP -->
+    <!--  racine NGAP -->
     <complexType name="Ngap">
         <sequence>
             <element name="types" type="cb:Types"/>
@@ -15,7 +15,7 @@
         </sequence>
     </complexType>
 
-    <!-- Conteneur de la liste des types -->
+    <!-- ce qui contient la liste des types -->
     <complexType name="Types">
         <sequence>
             <element name="type" type="cb:TypeDescription" minOccurs="1" maxOccurs="unbounded"/>
@@ -31,14 +31,14 @@
         </simpleContent>
     </complexType>
 
-    <!-- Conteneur de la liste des actes -->
+    <!-- ce qui contient la liste des actes -->
     <complexType name="Actes">
         <sequence>
             <element name="acte" type="cb:ActeNGAP" minOccurs="1" maxOccurs="unbounded"/>
         </sequence>
     </complexType>
 
-    <!-- Description d'un acte individuel (texte + attributs id, type, clé, coef) -->
+    <!-- Description d'un acte indiv (texte + attributs id, type, cle, coef) -->
     <complexType name="ActeNGAP">
         <simpleContent>
             <extension base="string">
@@ -50,7 +50,7 @@
         </simpleContent>
     </complexType>
 
-    <!-- Réutilisation de tes types simples existants -->
+    <!-- REutilisation de tes types simples existants -->
     <simpleType name="Identifiant">
         <restriction base="int">
             <pattern value="[0-9]{3}"/>

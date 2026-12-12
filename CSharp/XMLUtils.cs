@@ -38,23 +38,22 @@ public static class XMLUtils
         }
     }
 
-    // méthode du prof (7.2) avec le paramètre demandé dans le poly : pour une infirmière on envoie destinedId, pour un patient destinedName
     public static void XslTransform(string xmlFilePath, string xsltFilePath, string htmlFilePath,
         string paramName, string paramValue)
     {
         XPathDocument xpathDoc = new XPathDocument(xmlFilePath);
         XslCompiledTransform xslt = new XslCompiledTransform();
-        // true = on autorise document(), sinon les feuilles ne peuvent pas lire actes.xml
+        // true = on autorise document() sinon les feuilles ne peuvent pas lire actes.xml
         xslt.Load(xsltFilePath, new XsltSettings(true, false), new XmlUrlResolver());
 
-        // le paramètre envoyé à la feuille (ex : destinedId = "002")
+        // le parametre envoyé à la feuille (ex : destinedId = "002")
         XsltArgumentList argList = new XsltArgumentList();
         argList.AddParam(paramName, "", paramValue);
 
-        // le using ferme le fichier à la fin, sinon la page html pouvait sortir vide
+        // le using ferme le fichier à la fin sinon la page html pouvait sortir vide
         using (XmlTextWriter htmlWriter = new XmlTextWriter(htmlFilePath, null))
         {
-            // il faut aussi le resolver ici, sinon "Resolving of external URIs was prohibited"
+            // il faut aussi le resolver ici sinon "Resolving of external URIs was prohibited"
             xslt.Transform(xpathDoc, argList, htmlWriter, new XmlUrlResolver());
         }
     }

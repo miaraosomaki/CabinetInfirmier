@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <!-- Schéma de la fiche d'un patient, produite par patient_xml.xsl.
-     la fiche n'a pas de namespace, donc pas de targetNamespace ici et on met xs: devant -->
 
-    <!-- La racine qui est patient -->
+
     <xs:element name="patient" type="Patient"/>
     <xs:complexType name="Patient">
         <xs:sequence>
