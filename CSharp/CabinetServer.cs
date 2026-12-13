@@ -6,25 +6,25 @@ using CabinetInfirmier.XML;
 namespace CabinetInfirmier;
 
 // Le serveur charge le cabinet depuis un fichier XML (désérialisation),
-// puis expose ses informations en HTTP. Il peut aussi renvoyer la page HTML
-// d'une infirmière et recevoir un cabinet sérialisé en XML (POST /cabinet)
+// puis il répond en HTTP : nom du cabinet ,nombres d'infirmiers/patients,
+// XML du cabinet, page HTML d'une infirmière, CSS, page d'accueil,
+// et il peut aussi recevoir un cabinet en POST /cabinet pour le sauvegarder
 
 public class CabinetServer {
 
     private const string Prefix = "http://localhost:8080/";
     private const string XmlPath = "./data/xml/cabinet.xml";
 
+    // le cabinet chargé en mémoire au début
     private Cabinet _cabinet; 
 
-    // Notre Constructeur par defaut 
+    // constructeur par défaut : on utilise le chemin XML par défaut
     public CabinetServer() : this(XmlPath) { }
 
-    
-      // Construit à partir d'un chemin+filename
-      // Un Cabinet est instancié par désérialisation du fichier xml
-     
+
+    // on désérialise le fichier pour créer le Cabinet
     public CabinetServer(string XmlPath) {
-        // Désérialisation du fichier XML au démarrage via le  XMLManager
+        // désérialisation du fichier XML au démarrage via le XMLManager
         Console.WriteLine("lecture de fichier XML");
         XMLManager<Cabinet> serializer = new XMLManager<Cabinet>();
         _cabinet = serializer.Load(XmlPath);
@@ -32,8 +32,8 @@ public class CabinetServer {
                           " (" + _cabinet._Patients.listePatient.Count + " patients)");
     }
 
-    // Démarre le serveur HTTP sur l'adresse prévue et attend les requêtes en boucle.
-    // Chaque requête reçue est envoyée à HandleRequest dans une tâche séparée pour ne pas bloquer l'écoute. 
+    // démarre le serveur HTTP et attend les requetes en boucle
+    // chaque requete est traitée dans une tache séparée pour ne pas bloquer l'écoute
     public async Task Start() {
         HttpListener listener = new HttpListener();
         listener.Prefixes.Add(Prefix);
@@ -45,9 +45,9 @@ public class CabinetServer {
         }
     }
 
-    // Traite chaque requete reçue par le serveur selon l'adresse demandee (path)
-    // et renvoie la reponse (texte XML HTML ou CSS) en gerant les erreurs 404 et 500 
-     
+    // traite une requete selon son chemin (path)
+    // renvoie du texte, du XML, du HTML ou du CSS
+    // et gere les erreurs : 404 si la ressource est inconnue, 500 si exception
     private async Task HandleRequest(HttpListenerContext context) {
         HttpListenerRequest req = context.Request;
         HttpListenerResponse res = context.Response;
@@ -61,18 +61,22 @@ public class CabinetServer {
 
             switch (path) {
 
+                // renvoie le nom du cabinet
                 case "/nom":
                     body = _cabinet._NomC;
                     break;
 
+                // renvoie le nombre d'infirmiers
                 case "/infirmiers/nombre":
                     body = _cabinet._Infirmiers.listeInfirmier.Count.ToString();
                     break;
 
+                // renvoie le nombre de patients
                 case "/patients/nombre":
                     body = _cabinet._Patients.listePatient.Count.ToString();
                     break;
 
+                // sérialise le cabinet en XML et renvoie le résultat
                 case "/cabinet/xml": {
                     contentType = "application/xml";
                     var xml = new XmlSerializer(typeof(Cabinet));
@@ -81,6 +85,7 @@ public class CabinetServer {
                     body = writer.ToString();
                     break;
                 }
+
                 case string p when p.StartsWith("/infirmiere/"): {
                     string id = p.Substring("/infirmiere/".Length);
                     string htmlPath = "./data/html/infirmiere_" + id + ".html";
@@ -90,6 +95,8 @@ public class CabinetServer {
                     break;
                 }
 
+                // recoit un cabinet en XML (POST) le désérialise, le sauvegarde
+                // et remplace le cabinet en mémoire
                 case "/cabinet" when req.HttpMethod == "POST": {
                     using var reader = new StreamReader(req.InputStream, req.ContentEncoding);
                     string raw = await reader.ReadToEndAsync();
@@ -108,9 +115,8 @@ public class CabinetServer {
                     break;
                 }
 
-                
-                // Amélioration 1:  page d'accueil , avant localhost:8080 tout court donnait une 404
-                // on liste les infirmières du cabinet avec un lien vers leur page
+                // page d'accueil, une liste les infirmieres avec un lien vers leur page
+                // (avant localhost:8080 tout court donnait une 404)
                 case "/": {
                     contentType = "text/html; charset=utf-8";
                     body = "<html lang='fr'><head><meta charset='UTF-8'/>"
@@ -128,27 +134,29 @@ public class CabinetServer {
                             + "</body></html>";
                     break;
                 }
-                
-                // Amélioration 2 : la feuille de style. La page de l'infirmière demande
-                // css/cabinet.css, sans ce case le serveur répondait 404 et la page s'affichait sans style
+
+                // sert le fichier CSS demandé (sinon la page de l'infirmière
+                // répondait 404 et s'affichait sans style)
                 case string c when c.StartsWith("/css/"): {
                     contentType = "text/css; charset=utf-8";
                     body = File.ReadAllText("./data" + c);
                     break;
                 }
-                
-                // par défaut génère une erreur car reception d'une mauvaise requete
+
+                // chemin inconnu : on renvoie une 404
                 default:
                     res.StatusCode = 404;
                     body = "Ressource inconnue : " + path;
                     break;
             }
 
+            // on envoie la réponse au client
             byte[] buffer = Encoding.UTF8.GetBytes(body);
             res.ContentType = contentType;
             await res.OutputStream.WriteAsync(buffer, 0, buffer.Length);
         }
         catch (Exception e) {
+            // en cas d'exception, on renvoie une 500 avec le message d'erreur
             res.StatusCode = 500;
             byte[] buffer = Encoding.UTF8.GetBytes("Erreur serveur : " + e.Message);
             await res.OutputStream.WriteAsync(buffer, 0, buffer.Length);
