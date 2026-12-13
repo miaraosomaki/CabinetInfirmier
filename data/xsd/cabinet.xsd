@@ -156,28 +156,28 @@
     <!--Type pour actes-->
     <complexType name="Acte">
         <attribute name="id" type="cb:Identifiant" use="required"/>
-        <attribute name="type" type="cb:TypeActe" use="required"/>
-        <attribute name="cle" type="cb:CleActe" use="required"/>
-        <attribute name="coef" type="float" use="required"/>
+        <attribute name="type" type="cb:TypeActe" use="optional"/>
+        <attribute name="cle" type="cb:CleActe" use="optional"/>
+        <attribute name="coef" type="float" use="optional"/>
     </complexType>
 
     <!-- Type d'acte: pi= prélèvements/injections, pc= pansements courants,
          pl= pansements lourds, sd= soins à domicile -->
     <simpleType name="TypeActe">
         <restriction base="string">
-            <enumeration value="pi"/><!---->
-            <enumeration value="pc"/><!---->
-            <enumeration value="pl"/><!---->
-            <enumeration value="sd"/><!---->
+            <enumeration value="pi"/>
+            <enumeration value="pc"/>
+            <enumeration value="pl"/>
+            <enumeration value="sd"/>
         </restriction>
     </simpleType>
 
     <!--le tarif des actes -->
     <simpleType name="CleActe">
         <restriction base="string">
-            <enumeration value="AMI"/><!---->
-            <enumeration value="AIS"/><!---->
-            <enumeration value="DI"/><!---->
+            <enumeration value="AMI"/>
+            <enumeration value="AIS"/>
+            <enumeration value="DI"/>
         </restriction>
     </simpleType>
 

@@ -1,0 +1,53 @@
+body {
+    font-family: Arial, sans-serif;
+    width: 800px;
+    margin: auto;
+    color: #4A3B40;
+    background-color: #FFF7FA;
+}
+
+h1, h2, h3 {
+    color: #C2185B;
+}
+
+h2 {
+    border-bottom: 1px solid #F48FB1;
+}
+
+.entete {
+    text-align: center;
+    border-bottom: 3px solid #C2185B;
+}
+
+.entete img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px solid #F48FB1;
+}
+
+table, th, td {
+    border: 1px solid #F48FB1;
+    border-collapse: collapse;
+}
+
+table {
+    width: 100%;
+}
+
+th, td {
+    padding: 6px;
+}
+
+th {
+    background-color: #C2185B;
+    color: white;
+}
+
+td {
+    background-color: white;
+}
+
+a {
+    color: #C2185B;
+}

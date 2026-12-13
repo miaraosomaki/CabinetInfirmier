@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infirmier xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" id="001" xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical">
+  <nom>Fréchie</nom>
+  <prénom>Sarah</prénom>
+  <photo>sarah.png</photo>
+</infirmier>

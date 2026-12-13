@@ -51,8 +51,7 @@ public static class XMLUtils
         argList.AddParam(paramName, "", paramValue);
 
         // le using ferme le fichier à la fin sinon la page html pouvait sortir vide
-        using (XmlTextWriter htmlWriter = new XmlTextWriter(htmlFilePath, null))
-        {
+        using (XmlTextWriter htmlWriter = new XmlTextWriter(htmlFilePath, null)) {
             // il faut aussi le resolver ici sinon "Resolving of external URIs was prohibited"
             xslt.Transform(xpathDoc, argList, htmlWriter, new XmlUrlResolver());
         }

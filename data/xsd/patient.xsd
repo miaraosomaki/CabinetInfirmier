@@ -65,10 +65,10 @@
 
     <!--Type pour Intervenants -->
     <xs:complexType name="Intervenant">
-    <xs:sequence>
-        <xs:element name="nom"    type="Nom"/>
-        <xs:element name="prénom" type="Nom"/>
-    </xs:sequence>
+        <xs:sequence>
+            <xs:element name="nom"    type="Nom"/>
+            <xs:element name="prénom" type="Nom"/>
+        </xs:sequence>
     </xs:complexType>
 
 </xs:schema>    

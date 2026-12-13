@@ -21,7 +21,7 @@ class Program {
          XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_001.html", "destinedId", "001");
          XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_002.html", "destinedId", "002");
          XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/infirmiere_003.html", "destinedId", "003");
-         
+         XMLUtils.XslTransform("./data/xml/cabinet.xml", "./data/xslt/cabinet.xsl", "./data/html/cabinet.html", "destinedId", "001");
          
          //transformation des patients en c# : on fabrique la fiche XML, la page HTML, puis on valide la fiche
          Console.WriteLine("Transformation patients ");
@@ -32,7 +32,8 @@ class Program {
              Console.WriteLine(nom + ".xml");
              await XMLUtils.ValidateXmlFileAsync("", "./data/xsd/patient.xsd", "./data/xml/" + nom + ".xml");
          }
-        
+         XMLUtils.XslTransform("./data/xml/Alécole.xml", "./data/xslt/patient_html.xsl", "./data/html/patient.html", "destinedName", "Alécole");
+         
          //  XmlReader 
          Console.WriteLine("XmlReader : AnalyseGlobale");
          CabinetXMLReader.AnalyseGlobale("./data/xml/cabinet.xml");
@@ -154,12 +155,12 @@ class Program {
         XMLManager<Cabinet.Infirmier> InfirmierSerializer;
         InfirmierSerializer = new XMLManager<Cabinet.Infirmier>();
 
-        Cabinet.Infirmier monInfirmier = InfirmierSerializer.Load("./data/xml/infirmier.xml");
-        Console.WriteLine("infirmier.xml");
+        Cabinet.Infirmier monInfirmier = InfirmierSerializer.Load("./data/xml/unInfirmier.xml");
+        Console.WriteLine("unInfirmier.xml");
         Console.WriteLine(monInfirmier);
 
-        InfirmierSerializer.Save("./data/xml/infirmier_modif.xml", monInfirmier);
-        await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical", "./data/xsd/cabinet.xsd", "./data/xml/infirmier_modif.xml");
+        InfirmierSerializer.Save("./data/xml/unInfirmier_modif.xml", monInfirmier);
+        await XMLUtils.ValidateXmlFileAsync("http://www.univ-grenoble-alpes.fr/l3miage/medical", "./data/xsd/cabinet.xsd", "./data/xml/unInfirmier_modif.xml");
 
 
         // détecter a posteriori une valeur aberrante 
