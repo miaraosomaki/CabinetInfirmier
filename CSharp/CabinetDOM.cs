@@ -13,7 +13,6 @@ public class CabinetDOM {
         doc.Load(filename);
         root = doc.DocumentElement;
         // ici root.Prefix vaut "" parce que cabinet.xml a un namespace par défaut
-        // du coup AddNamespace("", uri) va planter (ArgumentException)...
         nsmgr = new XmlNamespaceManager(doc.NameTable);
         nsmgr.AddNamespace(root.Prefix, root.NamespaceURI);
     }
